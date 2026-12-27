@@ -47,9 +47,31 @@ Configure these variables in `.env` (or AI Studio Secrets):
 
 ## Running Locally
 
+### Prerequisites
+- **Node.js** and **npm**
+- **PostgreSQL** running locally with a database created (e.g. `meridian_care`)
+- A `.env` file copied from `.env.example` with your PostgreSQL credentials (`SQL_HOST`, `SQL_DB_NAME`, `SQL_USER`, `SQL_PASSWORD`, `SQL_ADMIN_USER`, `SQL_ADMIN_PASSWORD` — locally, `SQL_ADMIN_USER`/`SQL_ADMIN_PASSWORD` are the same as `SQL_USER`/`SQL_PASSWORD`).
+
+### First-Time Setup
+
 ```bash
-npm install
+# 1. Install dependencies (--legacy-peer-deps avoids the vite@8 vs esbuild@0.25 peer conflict)
+npm install --legacy-peer-deps
+
+# 2. Push the database schema to PostgreSQL
 npx drizzle-kit push --config=src/db/drizzle.config.ts --force
+
+# 3. Start the app (frontend + backend on http://localhost:3000)
+npm run dev
+```
+
+> **Note:** `react-is@^19` (peer dependency of `recharts`) is already included in `package.json`. If you ever see `Failed to resolve import "react-is"`, run `npm install react-is@^19 --legacy-peer-deps`.
+>
+> **Auth note:** On `localhost`, use the **Create Account** or **Sign In** (Email/Password) tab unless `localhost` is added as an Authorized Domain in the Firebase project console.
+
+### Subsequent Runs
+
+```bash
 npm run dev
 ```
 
