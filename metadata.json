@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Care — Smart Hospital Management System",
+  "description": "AI-Powered Smart Hospital Management System for Resource Optimization and Intelligent Decision-Making.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
